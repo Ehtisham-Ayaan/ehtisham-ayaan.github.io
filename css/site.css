@@ -1,4 +1,5 @@
 @font-face{font-family:"Archivo";src:url("../fonts/archivo.woff2") format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:"Familjen Grotesk";src:url("../fonts/familjen-grotesk.woff2") format("woff2");font-weight:400 700;font-display:swap}
 
 :root{
   --moss:#2f3a2a;        /* dark surfaces, taken from the plants in the portrait */
@@ -123,11 +124,19 @@ h3{font-size:clamp(1.5rem,2.3vw,2.1rem);font-weight:700;font-stretch:108%;line-h
 .skills dt{font-weight:700}
 .skills dd{margin-top:8px;color:var(--on-moss-soft)}
 
-/* ai Loops */
+/* ai Loops: uses the organization's own colors, headings and logo */
+.loops{--loop-ink:#2b0a18;--loop:#ff4b26;background:#ffc7d6;color:var(--loop-ink)}
+.loops h2,.loops h3{font-family:"Familjen Grotesk","Archivo",sans-serif;font-weight:700;font-stretch:100%}
+.loops h2{display:flex;align-items:center;gap:.28em;font-size:clamp(2.7rem,6vw,5.25rem)}
+.loop-mark{height:.78em;width:auto;flex:none;color:var(--loop)}
+.loops .soft{color:var(--loop-ink)}
+.loops .button.solid{background:var(--loop);border-color:var(--loop);color:var(--loop-ink)}
+.loops .button.solid:hover{background:var(--loop-ink);border-color:var(--loop-ink);color:#fff}
+.loops :focus-visible{outline-color:var(--loop-ink)}
 .loops-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(40px,7vw,112px);align-items:start}
 .loops .actions{margin-top:30px}
-.products li{padding-block:28px;border-top:1.5px solid var(--ink)}
-.products li:last-child{border-bottom:1.5px solid var(--ink)}
+.products li{padding-block:28px;border-top:1.5px solid var(--loop-ink)}
+.products li:last-child{border-bottom:1.5px solid var(--loop-ink)}
 .products p{margin-top:10px;max-width:58ch}
 
 /* Research */
