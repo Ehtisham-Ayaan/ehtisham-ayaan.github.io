@@ -125,20 +125,20 @@ h3{font-size:clamp(1.5rem,2.3vw,2.1rem);font-weight:700;font-stretch:108%;line-h
 .skills dd{margin-top:8px;color:var(--on-moss-soft)}
 
 /* ai Loops: uses the organization's own colors, headings and logo */
-.loops{--loop-ink:#2b0a18;--loop:#ff4b26;background:#ffc7d6;color:var(--loop-ink)}
+.loops{--loop-ink:#0b1030;--loop-line:#8f9dff;background:#2340ff;color:#fff}
 .loops h2,.loops h3{font-family:"Familjen Grotesk","Archivo",sans-serif;font-weight:700;font-stretch:100%}
-.loops-logo{width:min(100%,clamp(270px,34vw,470px))}
-.loops .soft{color:var(--loop-ink)}
-.visit{grid-column:1/-1;display:flex;align-items:stretch;justify-content:space-between;min-height:104px;border-radius:8px;overflow:hidden;background:var(--loop-ink);color:#fff;font:700 clamp(1.4rem,2.8vw,2.25rem)/1.15 "Familjen Grotesk","Archivo",sans-serif;letter-spacing:-.015em;text-decoration:none;transition:background-color .18s,transform .12s}
+.loops-logo{width:447px;max-width:none} /* whole multiples of 149px keep the edges sharp */
+.loops .soft{color:#fff}
+.visit{grid-column:1/-1;display:flex;align-items:stretch;justify-content:space-between;min-height:104px;border-radius:8px;overflow:hidden;background:var(--lime);color:var(--loop-ink);font:700 clamp(1.4rem,2.8vw,2.25rem)/1.15 "Familjen Grotesk","Archivo",sans-serif;letter-spacing:-.015em;text-decoration:none;transition:background-color .18s,transform .12s}
 .visit span{align-self:center;padding:20px clamp(20px,3vw,40px)}
-.visit svg{flex:none;width:clamp(76px,10vw,136px);padding:0 clamp(22px,3.2vw,46px);background:var(--loop);color:var(--loop-ink)}
-.visit:hover{background:#48142a}
-.visit:active{background:#160409;transform:scale(.99)}
+.visit svg{flex:none;width:clamp(76px,10vw,136px);padding:0 clamp(22px,3.2vw,46px);background:var(--loop-ink);color:var(--lime)}
+.visit:hover{background:#dcff57}
+.visit:active{background:#b2d912;transform:scale(.99)}
 .visit:focus-visible{outline-offset:5px;border-radius:8px}
-.loops :focus-visible{outline-color:var(--loop-ink)}
+.loops :focus-visible{outline-color:#fff}
 .loops-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(40px,7vw,112px);align-items:start}
-.products li{padding-block:28px;border-top:1.5px solid var(--loop-ink)}
-.products li:last-child{border-bottom:1.5px solid var(--loop-ink)}
+.products li{padding-block:28px;border-top:1.5px solid var(--loop-line)}
+.products li:last-child{border-bottom:1.5px solid var(--loop-line)}
 .products p{margin-top:10px;max-width:58ch}
 
 /* Research */
@@ -204,6 +204,7 @@ h3{font-size:clamp(1.5rem,2.3vw,2.1rem);font-weight:700;font-stretch:108%;line-h
   .track{min-height:38px}
   .bar{height:16px;margin-top:-8px}
 }
+@media(max-width:1100px){.loops-logo{width:298px}}
 @media(max-width:460px){.skills{grid-template-columns:minmax(0,1fr)}.viewer-bar button{padding-inline:12px}}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
