@@ -5,6 +5,7 @@
   const setMenu = open => {
     links.classList.toggle('open', open);
     menu.setAttribute('aria-expanded', String(open));
+    menu.setAttribute('aria-label', open ? 'Close menu' : 'Menu');
   };
   menu.addEventListener('click', () => setMenu(!links.classList.contains('open')));
   links.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
@@ -34,7 +35,10 @@
     ];
   });
   pause.addEventListener('click', () => {
-    pause.textContent = scenes.classList.toggle('paused') ? 'Resume motion' : 'Pause motion';
+    const paused = scenes.classList.toggle('paused');
+    pause.classList.toggle('is-paused', paused);
+    pause.title = paused ? 'Resume motion' : 'Pause motion';
+    pause.setAttribute('aria-label', pause.title);
   });
 
   // Show the video button once the scheduled video is public
@@ -111,7 +115,7 @@
     image.classList.add('swap');
     image.alt = `${name} screenshot ${i + 1} of ${list.length}`;
     title.textContent = name;
-    count.textContent = `${i + 1} of ${list.length}`;
+    count.textContent = `${i + 1} / ${list.length}`;
     nav.hidden = list.length === 1;
     previous.disabled = i === 0;
     next.disabled = i === list.length - 1;
