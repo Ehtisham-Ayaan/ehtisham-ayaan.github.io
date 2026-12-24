@@ -55,6 +55,37 @@
     }, { threshold: 0.25 }).observe(trace);
   }
 
+  // Pictures rise once as they scroll into view. Text never waits.
+  if ('IntersectionObserver' in window && !still.matches) {
+    const items = document.querySelectorAll(
+      '.scenes, .project .media, .pair .shot, .phones img, .tile, .visit'
+    );
+    const entrances = new IntersectionObserver(entries => {
+      entries.filter(e => e.isIntersecting).forEach(({ target }) => {
+        target.classList.replace('wait', 'enter');
+        entrances.unobserve(target);
+        target.addEventListener('animationend', () => target.classList.remove('enter'), { once: true });
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(item => {
+      if (item.getBoundingClientRect().top < innerHeight) return;
+      item.style.setProperty('--n', [...item.parentElement.children].indexOf(item) % 3);
+      item.classList.add('wait');
+      entrances.observe(item);
+    });
+  }
+
+  // Mark the section being read in the menu
+  if ('IntersectionObserver' in window) {
+    const reading = new IntersectionObserver(entries => entries.forEach(({ target, isIntersecting }) => {
+      const link = links.querySelector(`a[href="#${target.id}"]`);
+      if (!link) return;
+      if (isIntersecting) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    }), { rootMargin: '-45% 0px -54% 0px' });
+    document.querySelectorAll('main section[id]').forEach(section => reading.observe(section));
+  }
+
   // Screenshot viewer. Without JavaScript the links open the image itself.
   const galleries = {
     Geviti: ['img/portfolio/geviti.png'],
@@ -75,6 +106,9 @@
     if (i < 0 || i >= list.length) return;
     index = i;
     image.src = list[i];
+    image.classList.remove('swap');
+    void image.offsetWidth; // restart the fade
+    image.classList.add('swap');
     image.alt = `${name} screenshot ${i + 1} of ${list.length}`;
     title.textContent = name;
     count.textContent = `${i + 1} of ${list.length}`;

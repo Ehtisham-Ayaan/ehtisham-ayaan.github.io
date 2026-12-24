@@ -15,6 +15,7 @@
   --lime:#c9f31d;        /* accent carried over from the original site */
   --gutter:clamp(20px,4.5vw,72px);
   --max:1320px;
+  --ease:cubic-bezier(.2,.7,.2,1);
   --section:clamp(72px,10vw,144px);
 }
 
@@ -45,7 +46,8 @@ h2{font-size:clamp(2.2rem,5vw,4.25rem);font-weight:750;font-stretch:112%;line-he
 h3{font-size:clamp(1.5rem,2.3vw,2.1rem);font-weight:700;font-stretch:108%;line-height:1.12;letter-spacing:-.02em}
 .intro{font-size:1.1875rem;max-width:56ch;margin-top:20px}
 
-.button{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 24px;border:1.5px solid currentColor;border-radius:4px;background:none;font-weight:650;line-height:1.2;text-decoration:none;transition:background-color .18s,color .18s,border-color .18s}
+.button{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 24px;border:1.5px solid currentColor;border-radius:4px;background:none;font-weight:650;line-height:1.2;text-decoration:none;transition:background-color .18s,color .18s,border-color .18s,transform .12s}
+.button:active{transform:scale(.98)}
 .button:hover{background:var(--ink);color:var(--white);border-color:var(--ink)}
 .dark .button:hover{background:var(--on-moss);color:var(--ink);border-color:var(--on-moss)}
 .button.solid,.dark .button.solid{background:var(--lime);border-color:var(--lime);color:var(--ink)}
@@ -60,7 +62,10 @@ h3{font-size:clamp(1.5rem,2.3vw,2.1rem);font-weight:700;font-stretch:108%;line-h
 .brand{font-weight:700;font-stretch:108%;letter-spacing:-.01em;text-decoration:none;white-space:nowrap;display:inline-flex;align-items:center;min-height:44px}
 .nav-links{display:flex;align-items:center;gap:clamp(16px,2.2vw,32px)}
 .nav-links a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;white-space:nowrap}
-.nav-links a:hover{text-decoration:underline;text-decoration-color:var(--lime);text-decoration-thickness:2px}
+.nav-links a{position:relative}
+.nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:7px;height:2px;background:var(--lime);transform:scaleX(0);transform-origin:0 50%;transition:transform .3s var(--ease)}
+.nav-links a:hover::after,.nav-links a[aria-current]::after{transform:none}
+.nav-links a:hover{text-decoration:none}
 .menu{display:none;min-height:44px;padding:8px 16px;border:1.5px solid var(--moss-line);border-radius:4px;background:none;font-weight:600}
 
 /* Hero */
@@ -92,7 +97,7 @@ h3{font-size:clamp(1.5rem,2.3vw,2.1rem);font-weight:700;font-stretch:108%;line-h
 .led{animation:blink 2.1s steps(1) var(--d) infinite}
 .bad{offset-rotate:0deg;offset-distance:0;opacity:0}
 .cross{opacity:0}
-.gate{transition:fill .2s}
+.gate{transition:fill .18s}
 .attacked .bad{animation:caught 1.9s cubic-bezier(.45,0,.6,1) forwards}
 .alarm .gate{fill:#ff8a2b}
 .alarm .tick{opacity:0}
@@ -112,7 +117,7 @@ h3{font-size:clamp(1.5rem,2.3vw,2.1rem);font-weight:700;font-stretch:108%;line-h
 .tech{margin-top:18px;font-size:.9875rem}
 .project .link{margin-top:12px}
 .shot{display:block;width:100%;padding:0;border:0;background:var(--white);overflow:hidden;border-radius:6px;text-decoration:none;cursor:zoom-in}
-.shot img{width:100%;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.shot img{width:100%;transition:transform .5s var(--ease)}
 .shot:hover img{transform:scale(1.02)}
 .strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px}
 .strip .shot img{aspect-ratio:16/10;object-fit:cover;object-position:50% 20%}
@@ -143,7 +148,7 @@ h3{font-size:clamp(1.5rem,2.3vw,2.1rem);font-weight:700;font-stretch:108%;line-h
 .key .k-job{background:var(--lime)}
 .key .k-study{background:none;border:2px solid var(--on-moss-soft)}
 .will-draw .bar{transform:scaleX(0)}
-.will-draw.drawn .bar{transform:none;transition:transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i)*70ms)}
+.will-draw.drawn .bar{transform:none;transition:transform .8s var(--ease);transition-delay:calc(var(--i)*70ms)}
 .jobs{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(36px,6vw,96px);margin-top:clamp(56px,7vw,96px)}
 .jobs .when{margin-top:6px;color:var(--on-moss-soft)}
 .jobs li{margin-top:14px;padding-left:22px;position:relative}
@@ -161,6 +166,8 @@ h3{font-size:clamp(1.5rem,2.3vw,2.1rem);font-weight:700;font-stretch:108%;line-h
 .visit span{align-self:center;padding:20px clamp(20px,3vw,40px)}
 .visit svg{flex:none;width:clamp(76px,10vw,136px);padding:0 clamp(22px,3.2vw,46px);background:#ff8a2b;color:var(--loop-ink)}
 .visit:hover{background:#5227c2}
+.visit path{transition:transform .18s var(--ease)}
+.visit:hover path{transform:translateX(3px)}
 .visit:active{background:#431da6;transform:scale(.99)}
 .visit:focus-visible{outline-offset:5px;border-radius:8px}
 .loops :focus-visible{outline-color:var(--loop-ink)}
@@ -213,6 +220,32 @@ h3{font-size:clamp(1.5rem,2.3vw,2.1rem);font-weight:700;font-stretch:108%;line-h
 .viewer img{width:100%;height:auto;max-height:calc(100dvh - 190px);object-fit:contain;background:var(--white)}
 .viewer [hidden]{display:none}
 
+/* Motion. Entrances play once. site.js adds .wait only to things still below the screen. */
+@keyframes wipe-up{from{clip-path:inset(0 0 100% 0);transform:translateY(55%)}to{clip-path:inset(-10% -5% -25% -5%);transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes uncover{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
+@keyframes settle{from{transform:scale(1.08)}to{transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes pop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference){
+  .hero h1 span{animation:wipe-up .7s var(--ease) both}
+  .hero h1 span+span{animation-delay:.09s}
+  .hero-lead{animation:rise .7s var(--ease) .24s both}
+  .hero-sub{animation:rise .7s var(--ease) .32s both}
+  .hero .actions{animation:rise .7s var(--ease) .4s both}
+  .hero-photo{animation:uncover .95s var(--ease) both}
+  .hero-photo img{animation:settle 1.2s var(--ease) both}
+  .wait{opacity:0}
+  .enter{animation:rise .7s var(--ease) calc(var(--n,0)*80ms) both}
+  .phones img.enter{animation-name:phone;animation-duration:.9s}
+  .tile.enter{animation-name:pop}
+  .viewer[open]{animation:pop .28s var(--ease)}
+  .viewer[open]::backdrop{animation:fade .28s}
+  .viewer img.swap{animation:fade .25s}
+  .js .nav-links.open{animation:rise .3s var(--ease)}
+}
+@keyframes phone{from{clip-path:inset(0 0 100% 0 round 24px 24px 0 0);transform:translateY(100%)}to{clip-path:inset(0);transform:none}}
+
 @media(max-width:1000px){
   .project.lead,.project.flip,.rose,.budgr,.jobs,.teach{grid-template-columns:minmax(0,1fr)}
   .project.flip .media{order:-1}
@@ -255,6 +288,7 @@ h3{font-size:clamp(1.5rem,2.3vw,2.1rem);font-weight:700;font-stretch:108%;line-h
 @media(max-width:460px){.skills{grid-template-columns:minmax(0,1fr)}.viewer-bar button{padding-inline:12px}}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
+  .button:active{transform:none}
   *,*::before,*::after{transition:none!important}
   .will-draw .bar{transform:none}
   .pkt,.reel,.led,.attacked .bad{animation:none}
@@ -262,4 +296,4 @@ h3{font-size:clamp(1.5rem,2.3vw,2.1rem);font-weight:700;font-stretch:108%;line-h
   .alarm .bad{opacity:1;offset-distance:var(--stop,44%)}
   .shot:hover img,.visit:active{transform:none}
 }
-@media print{.header,.hero-photo,.strip,.viewer,.actions{display:none}.dark,.hero{background:#fff;color:#000}.hero-grid{display:block;min-height:0}.dark .soft,.skills dd,.span small{color:#333}}
+@media print{.wait{opacity:1}.header,.hero-photo,.strip,.viewer,.actions{display:none}.dark,.hero{background:#fff;color:#000}.hero-grid{display:block;min-height:0}.dark .soft,.skills dd,.span small{color:#333}}
