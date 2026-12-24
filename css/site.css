@@ -170,6 +170,11 @@ h3{font-size:clamp(1.5rem,2.3vw,2.1rem);font-weight:700;font-stretch:108%;line-h
 .rose p{margin-top:14px}
 .rose .rose-lead{font-size:1.25rem;font-weight:600;line-height:1.4}
 .rose .link{margin-top:10px}
+.watch{gap:12px;margin-top:20px;background:#6335d8;border-color:#6335d8;color:#fff}
+.watch:hover{background:#5227c2;border-color:#5227c2}
+.watch[hidden]{display:none}
+.watch svg{width:15px;height:15px}
+.watch+p{margin-top:22px}
 .phones{display:flex;flex-direction:column-reverse}
 .phones div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.4vw,20px);align-items:end}
 .phones figcaption{margin-bottom:16px;font-size:.9rem;text-align:right}

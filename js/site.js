@@ -37,6 +37,13 @@
     pause.textContent = scenes.classList.toggle('paused') ? 'Resume motion' : 'Pause motion';
   });
 
+  // Show the video button once the scheduled video is public
+  const watch = document.querySelector('.watch');
+  if (Date.parse(watch.dataset.live) <= Date.now()) {
+    watch.hidden = false;
+    document.querySelector('.video-soon').hidden = true;
+  }
+
   // Draw the career bars once, when they scroll into view
   const trace = document.querySelector('.trace');
   if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
