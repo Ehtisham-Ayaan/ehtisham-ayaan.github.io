@@ -12,6 +12,31 @@
     if (e.key === 'Escape' && links.classList.contains('open')) { setMenu(false); menu.focus(); }
   });
 
+  // Illustration controls
+  const scenes = document.getElementById('scenes');
+  const attack = document.getElementById('attack');
+  const pause = document.getElementById('pause');
+  const verdict = document.getElementById('verdict');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  let timers = [];
+  attack.addEventListener('click', () => {
+    timers.forEach(clearTimeout);
+    scenes.classList.remove('attacked', 'alarm');
+    verdict.textContent = '';
+    void scenes.offsetWidth; // restart the animation
+    scenes.classList.add('attacked');
+    timers = [
+      setTimeout(() => {
+        scenes.classList.add('alarm');
+        verdict.textContent = 'Blocked. It never reached the data.';
+      }, still.matches ? 0 : 800),
+      setTimeout(() => scenes.classList.remove('alarm'), 3200),
+    ];
+  });
+  pause.addEventListener('click', () => {
+    pause.textContent = scenes.classList.toggle('paused') ? 'Resume motion' : 'Pause motion';
+  });
+
   // Draw the career bars once, when they scroll into view
   const trace = document.querySelector('.trace');
   if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
