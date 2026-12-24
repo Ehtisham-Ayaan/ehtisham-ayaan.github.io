@@ -125,20 +125,20 @@ h3{font-size:clamp(1.5rem,2.3vw,2.1rem);font-weight:700;font-stretch:108%;line-h
 .skills dd{margin-top:8px;color:var(--on-moss-soft)}
 
 /* ai Loops: uses the organization's own colors, headings and logo */
-.loops{--loop-ink:#0b1030;--loop-line:#8f9dff;background:#2340ff;color:#fff}
+.loops{--loop-ink:#221a3a;background:#dcf5f1;color:var(--loop-ink)}
 .loops h2,.loops h3{font-family:"Familjen Grotesk","Archivo",sans-serif;font-weight:700;font-stretch:100%}
 .loops-logo{width:447px;max-width:none} /* whole multiples of 149px keep the edges sharp */
-.loops .soft{color:#fff}
-.visit{grid-column:1/-1;display:flex;align-items:stretch;justify-content:space-between;min-height:104px;border-radius:8px;overflow:hidden;background:var(--lime);color:var(--loop-ink);font:700 clamp(1.4rem,2.8vw,2.25rem)/1.15 "Familjen Grotesk","Archivo",sans-serif;letter-spacing:-.015em;text-decoration:none;transition:background-color .18s,transform .12s}
+.loops .soft{color:var(--loop-ink)}
+.visit{grid-column:1/-1;display:flex;align-items:stretch;justify-content:space-between;min-height:104px;border-radius:8px;overflow:hidden;background:#6335d8;color:#fff;font:700 clamp(1.4rem,2.8vw,2.25rem)/1.15 "Familjen Grotesk","Archivo",sans-serif;letter-spacing:-.015em;text-decoration:none;transition:background-color .18s,transform .12s}
 .visit span{align-self:center;padding:20px clamp(20px,3vw,40px)}
-.visit svg{flex:none;width:clamp(76px,10vw,136px);padding:0 clamp(22px,3.2vw,46px);background:var(--loop-ink);color:var(--lime)}
-.visit:hover{background:#dcff57}
-.visit:active{background:#b2d912;transform:scale(.99)}
+.visit svg{flex:none;width:clamp(76px,10vw,136px);padding:0 clamp(22px,3.2vw,46px);background:#ff8a2b;color:var(--loop-ink)}
+.visit:hover{background:#5227c2}
+.visit:active{background:#431da6;transform:scale(.99)}
 .visit:focus-visible{outline-offset:5px;border-radius:8px}
-.loops :focus-visible{outline-color:#fff}
+.loops :focus-visible{outline-color:var(--loop-ink)}
 .loops-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(40px,7vw,112px);align-items:start}
-.products li{padding-block:28px;border-top:1.5px solid var(--loop-line)}
-.products li:last-child{border-bottom:1.5px solid var(--loop-line)}
+.products li{padding:clamp(24px,3vw,40px);border-radius:8px;background:#ece5ff}
+.products li+li{margin-top:16px;background:#ffe9d6}
 .products p{margin-top:10px;max-width:58ch}
 
 /* Research */
