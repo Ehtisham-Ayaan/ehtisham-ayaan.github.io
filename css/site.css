@@ -139,6 +139,8 @@ h3{font-size:clamp(1.5rem,2.3vw,2.1rem);font-weight:700;font-stretch:108%;line-h
 .project.lead{grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);align-items:end}
 .project.flip{grid-template-columns:minmax(0,1fr) minmax(0,1.75fr)}
 .project p{margin-top:14px}
+.flow{display:block;width:100%;height:auto;border-radius:4px;font-size:27px;font-weight:650}
+.flow text{fill:var(--ink)}
 .project .kind,.pair .kind{margin-top:8px;color:var(--ink-soft)}
 .project .icon-button,.pair .icon-button{margin-top:22px}
 .shot{display:block;width:100%;padding:0;border:0;background:var(--white);overflow:hidden;border-radius:6px;text-decoration:none;cursor:zoom-in}
