@@ -17,10 +17,11 @@ img/site/                       Portrait, optimized screenshots, link preview im
 img/portfolio/                  Full-size screenshots opened by the viewer
 fonts/                          Archivo (OFL)
 cv/                             Source of the CV PDF
-Ehtisham_Ur_Rehman_Resume.pdf   The CV that the site links to
+Ehtisham_Rehman_Security_CV.pdf The CV that the site links to
+Ehtisham_Ur_Rehman_Resume.pdf   Same CV under its old name, for links shared earlier
 ```
 
-The other files in `css/`, `js/`, `img/` and `webfonts/`, and `Ehtisham_Backend_Focused_SE.pdf`, come from older versions. The page doesn't load them.
+The other files in `css/`, `js/`, `img/` and `webfonts/` come from older versions. The page doesn't load them.
 
 ## Preview on your computer
 
