@@ -19,35 +19,36 @@ a{color:inherit;text-decoration:none}
 ul{list-style:none}
 svg{width:1.2em;height:1.2em;flex:none}
 
-.top{grid-column:1/-1;display:grid;grid-template-columns:1fr var(--rail);height:97mm}
+.top{grid-column:1/-1;display:grid;grid-template-columns:1fr var(--rail);height:90mm}
 .top>div{display:grid;grid-template-rows:1fr auto}
-.photo{width:100%;height:97mm;object-fit:cover;object-position:50% 0}
-header{background:var(--moss);color:#f0f3ea;padding:0 var(--edge) 7mm;display:flex;flex-direction:column;justify-content:flex-end}
+.photo{width:100%;height:90mm;object-fit:cover;object-position:50% 0}
+header{background:var(--moss);color:#f0f3ea;padding:0 var(--edge) 5.8mm;display:flex;flex-direction:column;justify-content:flex-end}
 h1{font:400 34pt/.98 Display;letter-spacing:-.03em}
 .role{color:var(--lime);font-weight:600;font-size:10.4pt;line-height:1.35;margin-top:3mm}
 .contact{display:grid;grid-template-columns:auto auto;justify-content:start;gap:1.2mm 7mm;margin-top:4mm;font-size:8.8pt}
 .contact a,.contact span{display:flex;align-items:center;gap:2mm}
 .contact svg{color:var(--lime)}
-.summary{background:var(--lime);padding:4.8mm 9mm 4.8mm var(--edge);font-size:9.2pt;line-height:1.42}
+.summary{background:var(--lime);padding:4.6mm 5mm 4.6mm var(--edge);font-size:9pt;line-height:1.42}
 
 h2{font:400 14pt/1.1 Heading;letter-spacing:-.02em;margin-bottom:3.2mm}
 h3{font:600 10.2pt/1.3 Body}
-main{padding:8.5mm 8mm 0 var(--edge)}
-aside{background:var(--stone);padding:8.5mm 8mm 0}
-section+section{margin-top:7mm}
+main{padding:7.5mm 8mm 0 var(--edge)}
+aside{background:var(--stone);padding:7.5mm 8mm 0}
+section+section{margin-top:6mm}
 .job+.job{margin-top:4mm}
 .row{display:flex;justify-content:space-between;align-items:baseline;gap:4mm}
 .when{color:var(--soft);font-size:8.6pt;white-space:nowrap}
 .job ul{margin-top:1.4mm}
 /* Bullets are a background, not a positioned box: positioned items paint last, which puts them out of order for CV scanners */
 .job li{padding-left:4mm;margin-top:1mm;background:linear-gradient(var(--moss),var(--moss)) 0 .52em/1.7mm 1.7mm no-repeat}
-.item+.item{margin-top:2.4mm}
+.project{margin-top:2.6mm;padding-left:4mm;border-left:.7mm solid var(--lime)}
+h4{font:600 9.6pt/1.3 Body}
+h4 span{color:var(--soft);font-weight:400;margin-left:1.5mm}
+.item+.item{margin-top:2.2mm}
 .item a{font-size:8.6pt;font-weight:600;text-decoration:underline;text-underline-offset:.2em;white-space:nowrap}
-.group+.group{margin-top:5.5mm}
-.columns{display:grid;grid-template-columns:auto auto auto;justify-content:space-between;gap:5mm}
-.columns .item{margin:0}
+.group+.group{margin-top:3.6mm}
 .group h3{margin-bottom:1.6mm}
-.skills{display:grid;grid-template-columns:1fr 1fr;gap:1.9mm 3mm;font-size:8.7pt;line-height:1.25}
+.skills{display:grid;grid-template-columns:1fr 1fr;gap:1.2mm 3mm;font-size:8.7pt;line-height:1.25}
 .skills li{display:flex;align-items:center;gap:1.8mm;white-space:nowrap}
 .skills svg{color:var(--moss)}
 aside p{color:var(--soft);font-size:8.8pt}
@@ -79,12 +80,23 @@ aside .item+.item{margin-top:2.2mm}
     <h2>Experience</h2>
     <div class="job">
       <div class="row"><h3>Software Engineer, Fantech Labs</h3><span class="when">Sep 2023 to present</span></div>
-      <ul>
-        <li>Lead client-facing integrations connecting CRM, project management and collaboration platforms; support reliable synchronization and workflow automation.</li>
-        <li>Develop and maintain MuleSoft APIs and asynchronous workflows using Google Cloud Pub/Sub, OAuth 2.0, Workload Identity Federation and monitoring.</li>
-        <li>Integrated Healthie and Medplum EHR APIs and improved healthcare backend workflows; reduced Geviti task processing time by 40% through Redis queues.</li>
-        <li>Coordinate releases, incident troubleshooting, reconciliation, technical documentation and knowledge transfer.</li>
-      </ul>
+      <p>Lead client-facing integrations, and coordinate releases, incident troubleshooting, technical documentation and knowledge transfer.</p>
+      <div class="project">
+        <div class="row"><h4>TNT <span>Core integration</span></h4><span class="when">Mar 2026 to present</span></div>
+        <ul>
+          <li>Build and manage the integrations that carry Salesforce data to Procore, Notion and Asana, with bidirectional sync where needed.</li>
+          <li>Develop MuleSoft APIs and asynchronous workflows using Google Cloud Pub/Sub, OAuth 2.0, Workload Identity Federation and monitoring.</li>
+          <li>Keep records reliable through reconciliation and workflow automation.</li>
+        </ul>
+      </div>
+      <div class="project">
+        <div class="row"><h4>Geviti <span>Core backend, health platform</span></h4><span class="when">Dec 2023 to Mar 2026</span></div>
+        <ul>
+          <li>Worked on the core backend with NestJS, PostgreSQL, GraphQL and Redis; cut task processing time by 40% through Redis queues.</li>
+          <li>Integrated labs, managed reports and delivered their results to the dashboard.</li>
+          <li>Integrated the Healthie and Medplum EHR APIs.</li>
+        </ul>
+      </div>
     </div>
     <div class="job">
       <div class="row"><h3>Software Engineer, Stack 360</h3><span class="when">Dec 2021 to Sep 2023</span></div>
@@ -96,18 +108,10 @@ aside .item+.item{margin-top:2.2mm}
   </section>
   <section>
     <h2>Research and projects</h2>
-    <div class="item"><h3>API-Sentinel</h3><p>NLP and deep learning framework for API anomaly detection. Manuscript submitted to PJEAS in Aug 2026. <a href="https://github.com/Ehtisham-Ayaan/api-sentinel">Repository</a></p></div>
-    <div class="item"><h3>APIFormer</h3><p>Structured API representation learning using grammar and hierarchical encoding. <a href="https://github.com/Ehtisham-Ayaan/apiformer">Repository</a></p></div>
-    <div class="item"><h3>Agent Rose, by ai Loops</h3><p>Android AI assistant exploring local inference and lightweight tool-calling models; currently in closed testing. <a href="https://github.com/Ehtisham-Ayaan/agent-rose-tool-model">Tool model</a></p></div>
+    <div class="item"><div class="row"><h3>API-Sentinel</h3><a href="https://github.com/Ehtisham-Ayaan/api-sentinel">Repository</a></div><p>NLP and deep learning framework for API anomaly detection. Manuscript submitted to PJEAS in Aug 2026.</p></div>
+    <div class="item"><div class="row"><h3>APIFormer</h3><a href="https://github.com/Ehtisham-Ayaan/apiformer">Repository</a></div><p>Structured API representation learning using grammar and hierarchical encoding.</p></div>
+    <div class="item"><div class="row"><h3>Agent Rose, by ai Loops</h3><a href="https://github.com/Ehtisham-Ayaan/agent-rose-tool-model">Tool model</a></div><p>Android AI assistant exploring local inference and lightweight tool-calling models; currently in closed testing.</p></div>
     <div class="item"><h3>Hybrid cloud-edge IIoT security</h3><p>Research proposal investigating safe execution of AI-generated industrial commands.</p></div>
-  </section>
-  <section>
-    <h2>Teaching</h2>
-    <div class="columns">
-      <div class="item"><h3>Devbeings</h3><p>Training sessions</p></div>
-      <div class="item"><h3>Blank Slate Bootcamp</h3><p>Instructor</p></div>
-      <div class="item"><h3>Fantech Labs and Stack 360</h3><p>Workshops and staff training</p></div>
-    </div>
   </section>
 </main>
 
@@ -125,6 +129,12 @@ aside .item+.item{margin-top:2.2mm}
     <h2>Education</h2>
     <div class="item"><h3>MS Information Security</h3><p>University of Management and Technology, Lahore<br>Jan 2026 to present</p></div>
     <div class="item"><h3>BS Computer Science</h3><p>The University of Lahore<br>2017 to 2021</p></div>
+  </section>
+  <section>
+    <h2>Teaching</h2>
+    <div class="item"><h3>Devbeings</h3><p>Training sessions</p></div>
+    <div class="item"><h3>Blank Slate Bootcamp</h3><p>Instructor</p></div>
+    <div class="item"><h3>Fantech Labs and Stack 360</h3><p>Workshops and staff training</p></div>
   </section>
 </aside>
 </body>
