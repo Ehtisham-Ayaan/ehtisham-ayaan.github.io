@@ -13,70 +13,50 @@
     if (e.key === 'Escape' && links.classList.contains('open')) { setMenu(false); menu.focus(); }
   });
 
-  // Illustration controls
-  const scenes = document.getElementById('scenes');
-  const attack = document.getElementById('attack');
-  const pause = document.getElementById('pause');
-  const verdict = document.getElementById('verdict');
-  const still = matchMedia('(prefers-reduced-motion: reduce)');
-  let timers = [];
-  attack.addEventListener('click', () => {
-    timers.forEach(clearTimeout);
-    scenes.classList.remove('attacked', 'alarm');
-    verdict.textContent = '';
-    void scenes.offsetWidth; // restart the animation
-    scenes.classList.add('attacked');
-    timers = [
-      setTimeout(() => {
-        scenes.classList.add('alarm');
-        verdict.textContent = 'Blocked. It never reached the data.';
-      }, still.matches ? 0 : 800),
-      setTimeout(() => scenes.classList.remove('alarm'), 3200),
-    ];
-  });
-  pause.addEventListener('click', () => {
-    const paused = scenes.classList.toggle('paused');
-    pause.classList.toggle('is-paused', paused);
-    pause.title = paused ? 'Resume motion' : 'Pause motion';
-    pause.setAttribute('aria-label', pause.title);
-  });
-
-  // Show the video button once the scheduled video is public
-  const watch = document.querySelector('.watch');
-  if (Date.parse(watch.dataset.live) <= Date.now()) {
-    watch.hidden = false;
-    document.querySelector('.video-soon').hidden = true;
-  }
-
-  // Draw the career bars once, when they scroll into view
+  // Draw the timeline bars once, when they scroll into view
   const trace = document.querySelector('.trace');
   if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     trace.classList.add('will-draw');
     new IntersectionObserver((entries, observer) => {
-      if (!entries.some(e => e.isIntersecting)) return;
+      // also draw when the reader has already scrolled past
+      if (!entries.some(e => e.isIntersecting || e.boundingClientRect.top < 0)) return;
       trace.classList.add('drawn');
       observer.disconnect();
-    }, { threshold: 0.25 }).observe(trace);
+    }, { threshold: [0, 0.25] }).observe(trace);
   }
 
-  // Pictures rise once as they scroll into view. Text never waits.
-  if ('IntersectionObserver' in window && !still.matches) {
-    const items = document.querySelectorAll(
-      '.scenes, .project .media, .pair .shot, .phones img, .tile, .visit'
-    );
-    const entrances = new IntersectionObserver(entries => {
-      entries.filter(e => e.isIntersecting).forEach(({ target }) => {
-        target.classList.replace('wait', 'enter');
-        entrances.unobserve(target);
-        target.addEventListener('animationend', () => target.classList.remove('enter'), { once: true });
+  // Screenshots rise and diagrams play once, when they scroll into view
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const once = (items, before, after, options) => {
+      const observer = new IntersectionObserver(entries => entries.forEach(({ target, isIntersecting, boundingClientRect }) => {
+        if (!isIntersecting && boundingClientRect.top > 0) return;
+        target.classList.replace(before, after);
+        observer.unobserve(target);
+      }), options);
+      items.forEach(item => {
+        item.classList.add(before);
+        observer.observe(item);
       });
-    }, { rootMargin: '0px 0px -8% 0px' });
-    items.forEach(item => {
-      if (item.getBoundingClientRect().top < innerHeight) return;
-      item.style.setProperty('--n', [...item.parentElement.children].indexOf(item) % 3);
-      item.classList.add('wait');
-      entrances.observe(item);
+    };
+
+    const pictures = [...document.querySelectorAll('main .shot, .phones img, .loops-panel')];
+    pictures.forEach(picture => {
+      const group = picture.closest('.strip, .phones div, .more');
+      const position = group ? [...group.querySelectorAll('.shot, .loops-panel, img')].filter(e => pictures.includes(e)).indexOf(picture) : 0;
+      picture.style.setProperty('--n', position);
     });
+    once(pictures, 'wait', 'enter', { rootMargin: '0px 0px -10% 0px' });
+
+    const diagrams = document.querySelectorAll('.flow, .stack');
+    diagrams.forEach(diagram => {
+      const stages = [...diagram.children];
+      diagram.style.setProperty('--n', stages.length);
+      stages.forEach((stage, i) => {
+        stage.style.setProperty('--i', i);
+        if (i && !stage.matches('.layer')) stage.insertAdjacentHTML('beforeend', '<i class="dot"></i>');
+      });
+    });
+    once(diagrams, 'queue', 'play', { rootMargin: '0px 0px -25% 0px' });
   }
 
   // Mark the section being read in the menu
