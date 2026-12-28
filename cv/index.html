@@ -39,8 +39,8 @@ section+section{margin-top:7mm}
 .row{display:flex;justify-content:space-between;align-items:baseline;gap:4mm}
 .when{color:var(--soft);font-size:8.6pt;white-space:nowrap}
 .job ul{margin-top:1.4mm}
-.job li{position:relative;padding-left:4mm;margin-top:1mm}
-.job li::before{content:"";position:absolute;left:0;top:.52em;width:1.7mm;height:1.7mm;background:var(--moss)}
+/* Bullets are a background, not a positioned box: positioned items paint last, which puts them out of order for CV scanners */
+.job li{padding-left:4mm;margin-top:1mm;background:linear-gradient(var(--moss),var(--moss)) 0 .52em/1.7mm 1.7mm no-repeat}
 .item+.item{margin-top:2.4mm}
 .item a{font-size:8.6pt;font-weight:600;text-decoration:underline;text-underline-offset:.2em;white-space:nowrap}
 .group+.group{margin-top:5.5mm}
