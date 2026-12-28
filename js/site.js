@@ -25,6 +25,40 @@
     }, { threshold: [0, 0.25] }).observe(trace);
   }
 
+  // Screenshots rise and diagrams play once, when they scroll into view
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const once = (items, before, after, options) => {
+      const observer = new IntersectionObserver(entries => entries.forEach(({ target, isIntersecting, boundingClientRect }) => {
+        if (!isIntersecting && boundingClientRect.top > 0) return;
+        target.classList.replace(before, after);
+        observer.unobserve(target);
+      }), options);
+      items.forEach(item => {
+        item.classList.add(before);
+        observer.observe(item);
+      });
+    };
+
+    const pictures = [...document.querySelectorAll('main .shot, .phones img, .loops-panel')];
+    pictures.forEach(picture => {
+      const group = picture.closest('.strip, .phones div, .more');
+      const position = group ? [...group.querySelectorAll('.shot, .loops-panel, img')].filter(e => pictures.includes(e)).indexOf(picture) : 0;
+      picture.style.setProperty('--n', position);
+    });
+    once(pictures, 'wait', 'enter', { rootMargin: '0px 0px -10% 0px' });
+
+    const diagrams = document.querySelectorAll('.flow, .stack');
+    diagrams.forEach(diagram => {
+      const stages = [...diagram.children];
+      diagram.style.setProperty('--n', stages.length);
+      stages.forEach((stage, i) => {
+        stage.style.setProperty('--i', i);
+        if (i && !stage.matches('.layer')) stage.insertAdjacentHTML('beforeend', '<i class="dot"></i>');
+      });
+    });
+    once(diagrams, 'queue', 'play', { rootMargin: '0px 0px -25% 0px' });
+  }
+
   // Mark the section being read in the menu
   if ('IntersectionObserver' in window) {
     const reading = new IntersectionObserver(entries => entries.forEach(({ target, isIntersecting }) => {
