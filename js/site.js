@@ -39,10 +39,10 @@
       });
     };
 
-    const pictures = [...document.querySelectorAll('main .shot, .phones img, .loops-panel')];
+    const pictures = [...document.querySelectorAll('main .shot, .phones img')];
     pictures.forEach(picture => {
       const group = picture.closest('.strip, .phones div, .more');
-      const position = group ? [...group.querySelectorAll('.shot, .loops-panel, img')].filter(e => pictures.includes(e)).indexOf(picture) : 0;
+      const position = group ? [...group.querySelectorAll('.shot, img')].filter(e => pictures.includes(e)).indexOf(picture) : 0;
       picture.style.setProperty('--n', position);
     });
     once(pictures, 'wait', 'enter', { rootMargin: '0px 0px -10% 0px' });
