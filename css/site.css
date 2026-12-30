@@ -148,6 +148,7 @@ h4{font-size:1.0625rem;font-weight:650;line-height:1.35}
 .strip .shot,.strip img{height:100%}
 .strip img{object-fit:cover;object-position:0 0}
 .badge{position:absolute;left:8px;bottom:8px;display:grid;place-items:center;width:34px;height:34px;border-radius:3px;background:var(--navy);color:var(--cyan)}
+.case-head .mark{display:inline-block;width:40px;height:40px;margin-right:12px;vertical-align:-6px}
 .phones div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.4vw,18px)}
 .phones img{width:100%;border-radius:18px;border:1px solid var(--line)}
 .phones figcaption{margin-top:12px;font-size:.9375rem;color:var(--muted)}
