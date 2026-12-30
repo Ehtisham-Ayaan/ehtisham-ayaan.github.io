@@ -24,7 +24,7 @@ const heading = (size, before, after, color = INK, keepNext = true) => ({ run: {
 const bulletList = (reference, left, color) => ({ reference, levels: [{ level: 0, format: LevelFormat.BULLET, text: "•", alignment: AlignmentType.LEFT,
   style: { run: { font: FONT, color }, paragraph: { indent: { left, hanging: mm(3.6) } } } }] });
 const save = async (name, options) => writeFileSync(path.join(outDir, name), await Packer.toBuffer(new Document({
-  creator: cv.name, title: `${cv.name} - ${cv.headline}`, ...options })));
+  creator: cv.name, lastModifiedBy: cv.name, title: `${cv.name} - ${cv.headline}`, ...options })));
 
 /* ---------- Designed version ---------- */
 {
@@ -107,7 +107,7 @@ const save = async (name, options) => writeFileSync(path.join(outDir, name), awa
       ]),
     ],
   });
-  await save("Ehtisham_Rehman_CV.docx", {
+  await save("Ehtisham_ur_Rehman_CV.docx", {
     styles: { default: { document: { run: { font: FONT, size: S, color: INK } }, title: heading(56, 0, 0, LIGHT, false), heading1: heading(27, 400, 130, INK, false), heading2: heading(20, 170, 20, INK, false) } },
     numbering: { config: [bulletList("dots", mm(3.6), BLUE), bulletList("inner", mm(7.6), BLUE)] },
     sections: [{
@@ -128,7 +128,7 @@ const save = async (name, options) => writeFileSync(path.join(outDir, name), awa
     run(`${i ? " | " : ""}${c.label}: `), c.href ? linked(c.full ?? c.text, c.href) : run(c.text)]), { spacing: { after: 20 } });
   const [mail, site, phone, github, place, linkedin] = cv.contact;
 
-  await save("Ehtisham_Rehman_CV_ATS.docx", {
+  await save("Ehtisham_ur_Rehman_CV_ATS.docx", {
     styles: { default: { document: { run: { font: FONT, size: 21 } }, title: heading(36, 0, 40, "000000"), heading1: heading(24, 240, 100, "000000"), heading2: heading(21, 140, 40, "000000"), heading3: heading(21, 80, 30, "000000") } },
     numbering: { config: [bulletList("dots", mm(6), "000000")] },
     sections: [{
