@@ -1,6 +1,6 @@
 # ehtisham-ayaan.github.io
 
-Portfolio of Ehtisham Rehman, Software Engineer.
+Portfolio of Ehtisham ur Rehman, Software Engineer.
 
 Live site: https://ehtisham-ayaan.github.io/
 
