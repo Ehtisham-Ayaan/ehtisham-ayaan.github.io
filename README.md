@@ -16,9 +16,10 @@ img/icons.svg                   Icon sprite: Lucide (ISC) and Simple Icons (CC0)
 img/site/                       Portrait, optimized screenshots, link preview image
 img/portfolio/                  Full-size screenshots opened by the viewer
 fonts/                          Archivo (OFL)
-cv/                             Source of the CV PDF
-Ehtisham_Rehman_Security_CV.pdf The CV that the site links to
-Ehtisham_Ur_Rehman_Resume.pdf   Same CV under its old name, for links shared earlier
+cv/                             Source of the CV. All its words are in cv/content.mjs
+Ehtisham_Rehman_CV.pdf          The CV that the site links to
+Ehtisham_Rehman_Security_CV.pdf Same CV under older names, for links shared earlier
+Ehtisham_Ur_Rehman_Resume.pdf
 ```
 
 The other files in `css/`, `js/`, `img/` and `webfonts/` come from older versions. The page doesn't load them.
@@ -34,6 +35,10 @@ Then open http://localhost:8000.
 ## Update the Industrial Security Lab
 
 Each topic in the `#lab` section of `index.html` has a class and a label. Change `learn` and "Learning" to `research` and "Research", or to `pro` and "Built", when there is something to show, and add a link to it.
+
+## Update the CV
+
+Edit `cv/content.mjs`, then run `node cv/build.mjs` for the PDFs (needs Playwright) and `node cv/build-docx.mjs <folder>` for the Word files (needs the `docx` package).
 
 ## Publish
 
