@@ -78,10 +78,11 @@ h4{font-size:1.0625rem;font-weight:650;line-height:1.35}
 .hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:end}
 .hero-copy{align-self:center;padding-block:clamp(48px,6vw,88px)}
 .hero-name{font-weight:620;color:var(--cyan)}
-.hero h1{margin-top:18px;font-size:clamp(2.35rem,4.9vw,4.4rem);font-weight:700;font-stretch:108%;line-height:1.04;letter-spacing:-.032em}
+.hero h1{margin-top:18px;font-size:clamp(3rem,7.4vw,6.6rem);font-weight:700;font-stretch:108%;line-height:1.04;letter-spacing:-.032em}
 .hero h1 span{display:block}
 .hero h1 span+span{color:var(--blue)}
 .hero-sub{margin-top:26px;font-size:1.1875rem;font-weight:600}
+.hero-sub span{white-space:nowrap}
 .hero-text{margin-top:12px;max-width:60ch;color:var(--muted)}
 .hero .actions:not(.minor){margin-top:30px}
 .hero-photo{align-self:end;height:100%;min-height:420px;position:relative}
@@ -112,6 +113,7 @@ h4{font-size:1.0625rem;font-weight:650;line-height:1.35}
 .legend{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:24px;color:var(--muted)}
 .legend li{display:flex;align-items:center;gap:10px}
 .expertise{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px clamp(24px,3vw,44px);margin-top:44px}
+.skills+h3{margin-top:32px}
 .expertise h3{font-size:1.25rem;padding-bottom:14px;border-bottom:1px solid var(--line)}
 .skills li{display:flex;align-items:center;gap:12px;min-height:46px;padding-block:8px;line-height:1.3}
 .skills .i{color:var(--cyan)}
@@ -181,13 +183,11 @@ h4{font-size:1.0625rem;font-weight:650;line-height:1.35}
 
 /* More work */
 .more-title{margin-top:clamp(56px,7vw,96px);padding-top:clamp(32px,4vw,48px);border-top:1px solid var(--line)}
-.more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px clamp(24px,3vw,44px);margin-top:28px}
+.more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px clamp(24px,3vw,44px);margin-top:28px}
 .more h4{margin-top:20px;font-size:1.25rem}
 .more p{margin-top:8px;color:var(--muted)}
 .more .shot img{aspect-ratio:16/9;object-fit:cover;object-position:0 0}
 .more .link{margin-top:10px}
-.loops-panel{display:grid;place-items:center;aspect-ratio:16/9;padding:24px;border:1px solid var(--line);border-radius:4px;background:#fff}
-.loops-panel:hover{border-color:var(--cyan)}
 
 /* Lab */
 .lab-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px clamp(32px,5vw,80px);align-items:end}
@@ -236,6 +236,9 @@ h4{font-size:1.0625rem;font-weight:650;line-height:1.35}
 .recognition .i{width:28px;height:28px;color:var(--cyan)}
 .recognition b{display:block;font-weight:650;color:var(--text)}
 
+.teaching{margin-top:44px}
+.teaching ul{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:0}
+
 /* Contact */
 .mail{display:inline-block;margin-top:30px;font-size:clamp(1.25rem,3.2vw,2.5rem);font-weight:640;letter-spacing:-.02em;text-decoration-color:var(--cyan);text-decoration-thickness:2px;overflow-wrap:anywhere}
 .mail:hover{text-decoration-thickness:4px}
@@ -259,6 +262,7 @@ h4{font-size:1.0625rem;font-weight:650;line-height:1.35}
   .case-body{grid-template-columns:minmax(0,1fr)}
   .strip{grid-template-columns:repeat(4,minmax(0,1fr))}
   .recognition ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .nav-links{gap:4px 18px}
   .trace{--label:215px}
   /* planned lab diagram turns vertical */
   .flow.planned{--x:1;--y:0;--dx:0px;--dy:calc(var(--gap) - 9px);grid-auto-flow:row;grid-auto-columns:auto;--gap:34px;max-width:520px}
@@ -297,7 +301,7 @@ h4{font-size:1.0625rem;font-weight:650;line-height:1.35}
 }
 @media(max-width:600px){
   .expertise,.case-facts,.recognition ul{grid-template-columns:minmax(0,1fr)}
-  .expertise>div:nth-child(-n+2) .skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}
+  .expertise>div:nth-child(-n+3) .skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}
   .strip{grid-template-columns:repeat(2,minmax(0,1fr))}
   .phones div{grid-template-columns:repeat(2,minmax(0,1fr))}
   .phones img:nth-child(3){display:none}

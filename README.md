@@ -1,6 +1,6 @@
 # ehtisham-ayaan.github.io
 
-Portfolio of Ehtisham Rehman, software and systems engineer moving into infrastructure and industrial security.
+Portfolio of Ehtisham Rehman, Software Engineer.
 
 Live site: https://ehtisham-ayaan.github.io/
 
