@@ -132,7 +132,7 @@ const save = async (name, options) => writeFileSync(path.join(outDir, name), awa
     styles: { default: { document: { run: { font: FONT, size: 21 } }, title: heading(36, 0, 40, "000000"), heading1: heading(24, 240, 100, "000000"), heading2: heading(21, 140, 40, "000000"), heading3: heading(21, 80, 30, "000000") } },
     numbering: { config: [bulletList("dots", mm(6), "000000")] },
     sections: [{
-      properties: { page: { size: { width: 11906, height: 16838 }, margin: { top: mm(18), bottom: mm(18), left: mm(19), right: mm(19) } } },
+      properties: { page: { size: { width: 11906, height: 16838 }, margin: { top: mm(14), bottom: mm(13), left: mm(19), right: mm(19) } } },
       children: [
         new Paragraph({ heading: HeadingLevel.TITLE, children: [run(cv.name)] }),
         p([run(cv.headline, { bold: true, size: 24 })], { spacing: { after: 20 } }), p(cv.subtitle),
