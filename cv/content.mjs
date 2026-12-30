@@ -2,7 +2,7 @@
 const gh = "https://github.com/Ehtisham-Ayaan";
 
 export const cv = {
-  name: "Ehtisham Rehman",
+  name: "Ehtisham ur Rehman",
   headline: "Software Engineer",
   subtitle: "Backend Engineering | Cloud Infrastructure | Enterprise Integration | Security",
   contact: [

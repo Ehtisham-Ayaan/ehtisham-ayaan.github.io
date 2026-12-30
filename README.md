@@ -17,8 +17,9 @@ img/site/                       Portrait, optimized screenshots, link preview im
 img/portfolio/                  Full-size screenshots opened by the viewer
 fonts/                          Archivo (OFL)
 cv/                             Source of the CV. All its words are in cv/content.mjs
-Ehtisham_Rehman_CV.pdf          The CV that the site links to
-Ehtisham_Rehman_Security_CV.pdf Same CV under older names, for links shared earlier
+Ehtisham_ur_Rehman_CV.pdf       The CV that the site links to
+Ehtisham_Rehman_CV.pdf          Same CV under older names, for links shared earlier
+Ehtisham_Rehman_Security_CV.pdf
 Ehtisham_Ur_Rehman_Resume.pdf
 ```
 

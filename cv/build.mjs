@@ -9,7 +9,7 @@ import { html } from "./template.mjs";
 const { chromium } = createRequire(import.meta.url)("playwright");
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.join(here, "..");
-const out = process.argv[2] ?? path.join(root, "Ehtisham_Rehman_CV.pdf");
+const out = process.argv[2] ?? path.join(root, "Ehtisham_ur_Rehman_CV.pdf");
 
 const file = path.join(here, ".cv.html"); // beside the fonts and photo, so relative paths work
 writeFileSync(file, html);
@@ -28,4 +28,4 @@ rmSync(file);
 if (over.some((mm) => mm < 0)) throw new Error("The CV does not fit on its pages");
 
 // Links shared earlier use the old file names, so keep them on the same CV.
-if (!process.argv[2]) for (const old of ["Ehtisham_Rehman_Security_CV.pdf", "Ehtisham_Ur_Rehman_Resume.pdf"]) copyFileSync(out, path.join(root, old));
+if (!process.argv[2]) for (const old of ["Ehtisham_Rehman_CV.pdf", "Ehtisham_Rehman_Security_CV.pdf", "Ehtisham_Ur_Rehman_Resume.pdf"]) copyFileSync(out, path.join(root, old));
