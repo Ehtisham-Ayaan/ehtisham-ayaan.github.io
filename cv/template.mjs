@@ -39,12 +39,12 @@ ul{list-style:none}
 .top>div{display:grid;grid-template-rows:1fr auto}
 .photo{width:100%;height:103mm;object-fit:cover;object-position:50% 0}
 header{background:var(--navy);padding:0 var(--edge);display:flex;flex-direction:column;justify-content:center}
-h1{font:400 32pt/1 Display;letter-spacing:-.03em;white-space:nowrap}
+h1{font:400 27.5pt/1 Display;letter-spacing:-.03em;white-space:nowrap}
 .role{color:var(--cyan);font-weight:600;font-size:12.5pt;line-height:1.3;margin-top:3.2mm}
 .fields{color:#b5c5da;font-size:8.6pt;margin-top:.8mm;white-space:nowrap}
 .contact{display:grid;grid-template-columns:auto auto;justify-content:start;gap:1.1mm 7mm;margin-top:5mm;font-size:8.8pt;font-style:normal}
 .contact>*{display:flex;align-items:center;gap:2mm}
-.summary{background:var(--panel);padding:4.6mm 7mm 4.6mm var(--edge);font-size:8.9pt;line-height:1.44}
+.summary{background:var(--panel);padding:4.6mm 4.5mm 4.6mm var(--edge);font-size:8.9pt;line-height:1.44}
 .strip{grid-column:1/-1;background:var(--navy);color:#e6edf6;display:flex;justify-content:space-between;align-items:center;padding:0 8mm 0 var(--edge);height:15mm;font-size:8.8pt}
 .strip b{font:400 12pt Heading;letter-spacing:-.02em}
 .strip span{color:#b5c5da}
